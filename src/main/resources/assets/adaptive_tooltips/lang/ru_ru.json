@@ -56,5 +56,10 @@
   "adaptivetooltips.scroll_direction.reverse": "Обратное (Windows)",
   "adaptivetooltips.scroll_direction.natural": "Естественное (macOS)",
   "adaptivetooltips.format.pixels": "%s пикс.",
-  "adaptivetooltips.format.vanilla": "Ванилла"
+  "adaptivetooltips.format.vanilla": "Ванилла",
+  "adaptivetooltips.bind.scroll": "Включить прокрутку подсказок",
+  "adaptivetooltips.bind.horizontal_scroll": "Включить горизонтальную прокрутку",
+  "adaptivetooltips.gui.awaiting_key": "Нажмите клавишу",
+  "adaptivetooltips.gui.require_opt.on": "Требует включения «%s».",
+  "adaptivetooltips.gui.require_opt.off": "Требует выключения «%s»."
 }
