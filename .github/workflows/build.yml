@@ -89,7 +89,7 @@ jobs:
         if: always()
         with:
           name: Test Screenshots (${{ matrix.graphics_backend }})
-          path: build/run/clientGameTest/secreenshots
+          path: build/run/clientGameTest/screenshots
 
       - name: Upload Tracy capture
         uses: actions/upload-artifact@v7

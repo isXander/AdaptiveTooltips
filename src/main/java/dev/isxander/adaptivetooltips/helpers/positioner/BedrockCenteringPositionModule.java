@@ -10,7 +10,7 @@
 package dev.isxander.adaptivetooltips.helpers.positioner;
 
 import dev.isxander.adaptivetooltips.config.AdaptiveTooltipConfig;
-import net.minecraft.util.Mth;
+import dev.isxander.adaptivetooltips.helpers.MathUtil;
 import org.joml.Vector2i;
 import org.joml.Vector2ic;
 
@@ -26,7 +26,7 @@ public class BedrockCenteringPositionModule implements TooltipPositionModule {
 		int modY = y;
 
 		if (x < 4) {
-			modX = Mth.clamp(mouseX - width / 2, 6, screenWidth - width - 6);
+			modX = MathUtil.clamp(mouseX - width / 2, 6, screenWidth - width - 6);
 			modY = mouseY - height - 12;
 
 			if (modY < 6) {

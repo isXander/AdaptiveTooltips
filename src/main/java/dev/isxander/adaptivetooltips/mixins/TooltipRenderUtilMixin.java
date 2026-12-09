@@ -11,7 +11,7 @@ package dev.isxander.adaptivetooltips.mixins;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import dev.isxander.adaptivetooltips.config.AdaptiveTooltipConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
@@ -25,17 +25,17 @@ public class TooltipRenderUtilMixin {
 			method = "extractTooltipBackground",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
+					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
 			)
 	)
 	private static void changeBackgroundColor(
 			GuiGraphicsExtractor instance,
-			RenderPipeline renderPipeline,
+			GuiPipeline guiPipeline,
 			Identifier location,
 			int x, int y,
 			int width, int height,
 			Operation<Void> original
 	) {
-		instance.blitSprite(renderPipeline, location, x, y, width, height, AdaptiveTooltipConfig.HANDLER.instance().tooltipTransparency);
+		instance.blitSprite(guiPipeline, location, x, y, width, height, AdaptiveTooltipConfig.HANDLER.instance().tooltipTransparency);
 	}
 }

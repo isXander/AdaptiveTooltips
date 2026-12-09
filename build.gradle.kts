@@ -17,7 +17,7 @@ plugins {
 val minecraftVersion = libs.versions.minecraft.get()
 
 group = "dev.isxander"
-version = "1.4.2+$minecraftVersion"
+version = "1.4.3+$minecraftVersion"
 
 java {
     toolchain {
@@ -50,7 +50,7 @@ runs.register("neoforgeClient") {
     runType("client")
 }
 
-val minecraftVersionRange = "[26.3,26.4)"
+val minecraftVersionRange = "[26.4,26.5)"
 val supportedMinecraftVersions = manifests.minecraftReleasesMatching(minecraftVersionRange)
 
 manifests {

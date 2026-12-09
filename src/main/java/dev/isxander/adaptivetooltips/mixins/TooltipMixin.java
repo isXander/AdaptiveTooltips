@@ -9,21 +9,55 @@
  */
 package dev.isxander.adaptivetooltips.mixins;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.isxander.adaptivetooltips.config.AdaptiveTooltipConfig;
+import dev.isxander.adaptivetooltips.helpers.ItemTooltipMarker;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.List;
 
 @Mixin(Tooltip.class)
-public class TooltipMixin {
+public class TooltipMixin implements ItemTooltipMarker {
+	@Unique private boolean isItemTooltip;
+
+	@ModifyReturnValue(
+			method = "createForItem(Ljava/util/List;Lnet/minecraft/network/chat/Component;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/client/gui/components/Tooltip;",
+			at = @At("RETURN")
+	)
+	private static Tooltip markItemTooltip(Tooltip tooltip) {
+		((ItemTooltipMarker) tooltip).adaptiveTooltips$setItemTooltip(true);
+		return tooltip;
+	}
+
+	/// Since 26.4, item tooltips go through [Tooltip] and vanilla wraps them at a fixed width.
+	/// Adaptive Tooltips wraps item tooltips itself at render time, so only split on explicit line breaks here.
+	@WrapOperation(
+			method = "toCharSequence",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/client/gui/components/Tooltip;splitTooltip(Lnet/minecraft/client/Minecraft;Lnet/minecraft/network/chat/Component;)Ljava/util/List;"
+			)
+	)
+	private List<FormattedCharSequence> preventItemWrapping(
+			Minecraft minecraft,
+			Component message,
+			Operation<List<FormattedCharSequence>> operation
+	) {
+		if (this.isItemTooltip)
+			return minecraft.font.split(message, Integer.MAX_VALUE);
+		return operation.call(minecraft, message);
+	}
+
 	@WrapOperation(
 			method = "splitTooltip",
 			at = @At(
@@ -37,8 +71,19 @@ public class TooltipMixin {
 			int maxWidth,
 			Operation<List<FormattedCharSequence>> operation
 	) {
+		// still split on explicit line breaks, as vanilla joins multi-line tooltips with newlines
 		if (AdaptiveTooltipConfig.HANDLER.instance().overwriteVanillaWrapping)
-			return List.of(Language.getInstance().getVisualOrder(input));
+			return operation.call(instance, input, Integer.MAX_VALUE);
 		return operation.call(instance, input, maxWidth);
+	}
+
+	@Override
+	public boolean adaptiveTooltips$isItemTooltip() {
+		return this.isItemTooltip;
+	}
+
+	@Override
+	public void adaptiveTooltips$setItemTooltip(boolean itemTooltip) {
+		this.isItemTooltip = itemTooltip;
 	}
 }

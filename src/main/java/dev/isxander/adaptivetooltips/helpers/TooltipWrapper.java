@@ -11,7 +11,6 @@ package dev.isxander.adaptivetooltips.helpers;
 
 import dev.isxander.adaptivetooltips.config.AdaptiveTooltipConfig;
 import dev.isxander.adaptivetooltips.mixins.ClientTextTooltipAccessor;
-import dev.isxander.adaptivetooltips.utils.TextUtil;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.*;
 import net.minecraft.network.chat.Component;
